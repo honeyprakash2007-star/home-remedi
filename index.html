@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zenovate — Home Remedies</title>
+  <link rel="icon" type="image/jpg" href="favicon.jpg">
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.4/firebase-app-compat.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.4/firebase-firestore-compat.min.js"></script>
+</head>
+
+<body>
+
+  <header>
+    <h1>Zenovate — Home Remedies</h1>
+    <nav>
+      <a href="index.html">🏠 Home</a>
+      <a href="submit.html">📤 Submit Remedy</a>
+      <a href="admin.html">👤 Admin</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="search-area" style="text-align:center; margin-top: 20px;">
+      <input id="searchInput" placeholder="Search remedies..." style="padding:8px; width:60%; border-radius:6px; border:1px solid #ccc;" />
+      <button id="searchBtn">Search</button>
+      <button id="clearBtn" class="clear-btn">Clear</button>
+    </section>
+
+    <section id="remedyList" class="cards" style="padding: 20px;">
+      Loading...
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 <b>Zenovate</b> — Home Remedies | Powered by <span>Firebase</span></p>
+  </footer>
+
+  <script>
+    // 🔥 Firebase config
+    const firebaseConfig = {
+      apiKey: "AIzaSyDFJIkRfBOTQrqSjbcsFYJnaGMEozik4R4",
+      authDomain: "zenovate-remedies.firebaseapp.com",
+      projectId: "zenovate-remedies",
+      storageBucket: "zenovate-remedies.firebasestorage.app",
+      messagingSenderId: "29186658965",
+      appId: "1:29186658965:web:5067113936002eb7a3819c"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+  </script>
+
+  <script src="app.js"></script>
+</body>
+</html>

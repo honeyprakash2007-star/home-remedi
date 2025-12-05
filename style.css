@@ -1,0 +1,200 @@
+/* 🌿 Global Styles */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f3f5f4;
+  margin: 0;
+  padding: 0;
+}
+
+/* 🌿 Header Styles */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 35px;
+  color: white;
+  background-image: url('header-bg.jpg'); /* your herbal image */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 130px;
+  position: relative;
+  z-index: 2;
+  box-shadow: none;
+}
+
+/* 🌿 Dark overlay for better visibility of text */
+header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6); /* 60% darkness */
+  z-index: 0;
+}
+
+header h1,
+header nav {
+  position: relative;
+  z-index: 1;
+}
+
+/* 🌿 Main Title */
+header h1 {
+  font-family: "Times New Roman", serif;
+  font-size: 2rem;
+  letter-spacing: 1px;
+  margin: 0;
+  color: white;
+}
+
+/* 🌿 Navigation Links */
+header a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  position: relative;
+  z-index: 3;
+}
+
+header a:hover {
+  text-decoration: underline;
+}
+
+/* 🌿 Remedies Section */
+main {
+  padding: 20px;
+  animation: fadeIn 1s ease-in-out;
+}
+
+/* 🌿 Remedy Titles */
+h3 {
+  font-family: "Times New Roman", serif;
+  color: #222;
+  font-size: 1.4rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin-bottom: 10px;
+  transition: color 0.2s ease-in-out;
+}
+
+/* 🌿 Hover highlight for remedy titles */
+h3:hover {
+  color: #007b5e;
+  cursor: pointer;
+}
+
+/* 🌿 Remedy Cards */
+div[id^="remedyCard"] {
+  border: 1px solid #ccc;
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.25s ease-in-out;
+  animation: fadeInUp 0.8s ease-in-out;
+}
+
+/* 🌿 Card Hover Effect */
+div[id^="remedyCard"]:hover {
+  transform: scale(1.03);
+  box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* 🌿 Buttons (Search, Clear, Submit, etc.) */
+button {
+  background-color: #008f68;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  margin: 8px 5px;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+button:hover {
+  background-color: #00684e;
+  transform: scale(1.05);
+}
+
+/* 🌿 Clear button style */
+button.clear-btn {
+  background-color: #cccccc;
+  color: #222;
+}
+
+button.clear-btn:hover {
+  background-color: #b5b5b5;
+  transform: scale(1.05);
+}
+
+/* 🌿 Submit Form */
+form {
+  max-width: 600px;
+  margin: 20px auto;
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 1s ease-in-out;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 6px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+/* 🌿 Footer Styles (previous version restored) */
+footer {
+  background: #004d3b;
+  color: white;
+  text-align: center;
+  padding: 15px 10px;
+  margin-top: 40px;
+  font-family: 'Times New Roman', serif;
+  font-size: 1rem;
+  letter-spacing: 0.3px;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.3);
+}
+
+footer span {
+  color: #00e6a2;
+  font-weight: bold;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* 🌿 Simple fade-in animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

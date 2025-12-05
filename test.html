@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Firebase Test</title>
+  <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.4/firebase-app-compat.min.js"></script>
+</head>
+<body>
+  <script>
+    if (typeof firebase === "undefined") {
+      document.body.innerHTML = "<h2 style='color:red'>❌ Firebase NOT loaded</h2>";
+    } else {
+      document.body.innerHTML = "<h2 style='color:green'>✅ Firebase loaded!</h2>";
+      console.log("Firebase object:", firebase);
+    }
+  </script>
+</body>
+</html>

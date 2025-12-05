@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="icon" type="image/jpg" href="favicon.jpg">
+  <meta charset="utf-8" />
+  <title>Submit a Remedy</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- ✅ Load Firebase SDKs FIRST -->
+  <!-- Load Firebase SDKs -->
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.4/firebase-app-compat.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.4/firebase-firestore-compat.min.js"></script>
+</head>
+<body>
+  <header><h1>📤Submit Remedy</h1><a href="index.html">Back</a></header> 
+</header>
+  <main style="padding:16px;">
+    <form id="remedyForm">
+      <label>Title<br/><input id="title" required/></label><br/><br/>
+      <label>Symptoms (comma separated)<br/><input id="symptoms"/></label><br/><br/>
+      <label>Ingredients<br/><textarea id="ingredients"></textarea></label><br/><br/>
+      <label>Steps<br/><textarea id="steps"></textarea></label><br/><br/>
+      <label>Expected time (e.g., 2 days)<br/><input id="expectedTime"/></label><br/><br/>
+      <button type="submit">Submit</button>
+    </form>
+    <div id="message"></div>
+  </main>
+
+  <!-- ✅ Now your Firebase code can safely use 'firebase' -->
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDFJIkRfBOTQrqSjbcsFYJnaGMEozik4R4",
+      authDomain: "zenovate-remedies.firebaseapp.com",
+      projectId: "zenovate-remedies",
+      storageBucket: "zenovate-remedies.firebasestorage.app",
+      messagingSenderId: "29186658965",
+      appId: "1:29186658965:web:5067113936002eb7a3819c"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    const form = document.getElementById('remedyForm');
+    const msg = document.getElementById('message');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = {
+        title: document.getElementById('title').value.trim(),
+        symptoms: document.getElementById('symptoms').value.split(',').map(s=>s.trim()).filter(Boolean),
+        ingredients: document.getElementById('ingredients').value.trim(),
+        steps: document.getElementById('steps').value.trim(),
+        expectedTime: document.getElementById('expectedTime').value.trim(),
+        approved: false,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+      try{
+        await db.collection('remedies').add(data);
+        msg.textContent = '✅ Submitted! It will appear after admin approval.';
+        form.reset();
+      }catch(err){
+        console.error(err);
+        msg.textContent = '❌ Error submitting remedy.';
+      }
+    });
+  </script>
+  <footer>
+  <p>© 2025 <b>Zenovate</b> — Home Remedies | Powered by <span>Firebase</span></p>
+</footer>
+
+</body>
+</html>
